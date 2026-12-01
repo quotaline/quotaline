@@ -45,7 +45,7 @@ jobs:
             echo "artifact-id=$artifact_id" >> "$GITHUB_OUTPUT"
           fi
       - name: 🐍 Install uv and Python
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
         if: steps.existing.outputs.artifact-id == ''
         with:
           version: latest-known
@@ -57,7 +57,7 @@ jobs:
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.2.9
+        uses: jdx/mise-action@v5.3.0
         if: steps.existing.outputs.artifact-id == ''
         with:
           version: 2026.10.24
@@ -138,7 +138,7 @@ jobs:
           git switch --detach "$PUBLISHED_COMMIT"
       - name: 🔑 Create release App token
         id: token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

@@ -37,7 +37,7 @@ jobs:
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.2.9
+        uses: jdx/mise-action@v5.3.0
         with:
           version: 2026.10.24
           working_directory: macos
@@ -64,7 +64,7 @@ jobs:
         working-directory: macos
         run: just macos-bindings
       - name: 🛡️ Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.3
+        uses: github/codeql-action/init@v4.39.4
         with:
           languages: swift
           build-mode: manual
@@ -80,6 +80,6 @@ jobs:
         working-directory: macos
         run: swift build --jobs 2
       - name: 🛡️ Analyze
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.4
         with:
           category: "/language:swift"
