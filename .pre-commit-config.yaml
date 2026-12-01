@@ -42,7 +42,7 @@ repos:
       - id: mdformat
         additional_dependencies:
           - mdformat-gfm==1.0.0
-          - mdformat-hugo==0.3.5
+          - mdformat-hugo==0.3.6
           - mdformat-ruff==0.1.3
         args: [--wrap, "120"]
         files: ^(README\.md|CONTRIBUTING\.md|macos/README\.md|website/content/.*\.md|changelog\.d/.*\.md)$
@@ -65,7 +65,7 @@ repos:
       - id: shfmt
         args: ["--indent", "2", "--case-indent", "--space-redirects", "--write"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: ef6cf06c079dd6b299dfc720b0f14400c9d168e1 # frozen: v0.17.5
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
       - id: ruff-format
       - id: ruff-check
@@ -78,7 +78,7 @@ repos:
         args: [--force-exclude]
         exclude: (^|/)[Ff]ixtures/.*\.(json|txt|plist)$|^gnome/extension/src/shared-copy\.ts$|(^|/)(Cargo|mise|package)\.lock$|package-lock\.json$
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: 06a39750ec31860bb44f2acf67182c40016cd1e7 # frozen: v1.32.0
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
   - repo: local
