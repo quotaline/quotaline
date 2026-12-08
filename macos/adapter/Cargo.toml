@@ -40,7 +40,7 @@ quotaline-credential-sources = { version = "0.2.0", path = "../../crates/account
 quotaline-storage = { version = "0.2.0", path = "../../crates/data/storage" }
 quotaline-history = { version = "0.2.0", path = "../../crates/data/history", features = ["uniffi"] }
 quotaline-macos-platform = { version = "0.2.0", path = "../platform" }
-uniffi = "0.32.2"
+uniffi = "0.33.0"
 url = "2.5.9"
 
 [dev-dependencies]

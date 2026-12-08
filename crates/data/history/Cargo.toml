@@ -17,7 +17,7 @@ quotaline-quota = { version = "0.2.0", path = "../../presentation/quota" }
 quotaline-settings = { version = "0.2.0", path = "../../settings" }
 quotaline-storage = { version = "0.2.0", path = "../storage" }
 quotaline-text = { version = "0.2.0", path = "../../presentation/text" }
-uniffi = { version = "0.32.2", optional = true }
+uniffi = { version = "0.33.0", optional = true }
 walkdir = "2"
 
 [features]
