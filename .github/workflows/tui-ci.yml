@@ -30,7 +30,7 @@ jobs:
           cache: false
       - name: 🧰 Install mise tools
         if: runner.os != 'Windows'
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.4.0
         with:
           version: 2026.10.24
           install_args: --locked just jq aqua:taiki-e/cargo-llvm-cov github:nextest-rs/nextest
