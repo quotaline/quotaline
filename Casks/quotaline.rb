@@ -1,6 +1,6 @@
 cask "quotaline" do
-  version "0.3.0"
-  sha256 "28c49b9ab6fc22e0582337cde2c28bfc2bf96662268f48f72a50369aaab894d9"
+  version "0.3.1"
+  sha256 "f77e660478a50dc5a5e5a0d9dd6b20c7ba7985092188f08aa066debea9fd5ce6"
 
   url "https://github.com/quotaline/quotaline/releases/download/v#{version}/Quotaline-Homebrew.dmg"
   name "Quotaline"
