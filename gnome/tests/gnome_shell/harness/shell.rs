@@ -168,6 +168,11 @@ pub(crate) async fn assert_stale_claude_recovery(fixture: &IsolatedService, expe
 
 #[cfg(feature = "fixture-api")]
 pub(crate) async fn start_keyring(fixture: &IsolatedService) -> Process {
+    unlock_keyring(fixture, spawn_keyring(fixture)).await
+}
+
+#[cfg(feature = "fixture-api")]
+pub(crate) fn spawn_keyring(fixture: &IsolatedService) -> Process {
     let mut keyring = environment(
         &mut Command::new("gnome-keyring-daemon"),
         fixture.scratch.path(),
@@ -176,24 +181,40 @@ pub(crate) async fn start_keyring(fixture: &IsolatedService) -> Process {
     .args(["--foreground", "--components=secrets", "--unlock"])
     .stdin(Stdio::piped())
     .stdout(Stdio::piped())
-    .stderr(Stdio::null())
+    .stderr(Stdio::from(
+        fs::File::create(fixture.scratch.path().join("keyring.log")).unwrap(),
+    ))
     .spawn()
     .unwrap();
     keyring.stdin.take().unwrap().write_all(b"fixture-password").unwrap();
     BufReader::new(keyring.stdout.take().unwrap())
         .read_to_end(&mut Vec::new())
         .unwrap();
+    Process(keyring)
+}
+
+#[cfg(feature = "fixture-api")]
+pub(crate) async fn unlock_keyring(fixture: &IsolatedService, mut keyring: Process) -> Process {
     let connection = zbus::connection::Builder::address(fixture.address.as_str())
         .build()
         .await
         .unwrap();
-    let secrets =
-        secret_service::SecretService::connect_with_existing(secret_service::EncryptionType::Dh, connection.clone())
-            .await
-            .unwrap();
-    let collection = secrets.get_default_collection().await.unwrap();
-    collection.ensure_unlocked().await.unwrap();
-    Process(keyring)
+    let unlocked = async {
+        let secrets =
+            secret_service::SecretService::connect_with_existing(secret_service::EncryptionType::Dh, connection)
+                .await?;
+        secrets.get_default_collection().await?.ensure_unlocked().await
+    }
+    .await;
+    // The daemon has dropped off the bus mid-call once on CI; its exit status and log tell a crash from a shutdown.
+    if let Err(error) = unlocked {
+        panic!(
+            "gnome-keyring-daemon did not serve an unlocked collection: {error}\nexit: {:?}\nlog:\n{}",
+            wait_for_exit(&mut keyring.0, Duration::from_secs(1)).map(|status| status.to_string()),
+            String::from_utf8_lossy(&fs::read(fixture.scratch.path().join("keyring.log")).unwrap_or_default()),
+        );
+    }
+    keyring
 }
 
 #[cfg(feature = "fixture-api")]
