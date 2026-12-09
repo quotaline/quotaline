@@ -403,8 +403,10 @@ fn enabling_claude_token_refresh_recovers_an_expired_session() {
         )
         .await
         .unwrap();
-        // A policy change retries a refresh still in flight, which would fetch usage a second time.
-        wait_for_state(&proxy, |state| state["is_refreshing"] == false).await;
+        // A policy change retries a refresh still in flight, which would fetch usage a second time, and the startup
+        // refresh may not have begun yet, so wait for its result to land.
+        let state = wait_for_state(&proxy, |state| !state["last_refresh"].is_null()).await;
+        assert_eq!(state["providers"]["claude"]["status"], "sign-in");
         let changed: String = proxy.call("SetSetting", &("allow_token_refresh", "true")).await.unwrap();
         let changed: serde_json::Value = serde_json::from_str(&changed).unwrap();
         assert_eq!(changed["settings"]["allow_token_refresh"], true);
