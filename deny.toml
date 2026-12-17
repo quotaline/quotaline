@@ -21,6 +21,9 @@ confidence-threshold = 0.93
 multiple-versions = "deny"
 wildcards = "deny"
 skip = [
+  { crate = "walkdir@2.5.1", reason = "jni and notify require walkdir 2." },
+  { crate = "windows-link@0.2.1", reason = "jiff and windows-sys 0.61 require windows-link 0.2." },
+  { crate = "windows-sys@0.61.2", reason = "mio and notify require windows-sys 0.61." },
   { crate = "syn@2.0.119", reason = "zbus and tracing macros retain syn 2." },
   { crate = "lock_api@0.4.14", reason = "crossterm 0.29, the terminal backend, retains parking_lot 0.12." },
   { crate = "parking_lot@0.12.5", reason = "crossterm 0.29, the terminal backend, retains parking_lot 0.12." },
