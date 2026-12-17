@@ -9,7 +9,7 @@ use std::{
 };
 use walkdir::{DirEntry, FilterEntry, WalkDir};
 
-type Entries = FilterEntry<walkdir::IntoIter, fn(&DirEntry) -> bool>;
+type Entries = FilterEntry<fn(&DirEntry) -> bool>;
 
 pub(super) struct TreeScan {
     entries: Entries,

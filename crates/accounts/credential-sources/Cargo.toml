@@ -14,7 +14,7 @@ toml = "1.2.1"
 quotaline-codex = { version = "0.2.0", path = "../../providers/codex" }
 quotaline-credentials = { version = "0.2.0", path = "../credentials" }
 quotaline-storage = { version = "0.2.0", path = "../../data/storage" }
-walkdir = "2"
+walkdir = "3"
 
 [dev-dependencies]
 tempfile = "3"
