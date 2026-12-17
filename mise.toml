@@ -1,16 +1,16 @@
 [tools]
-node = "26.14.0"
+node = "26.15.0"
 just = "1.59.0"
-hugo = "0.171.0"
+hugo = "0.172.0"
 xcodegen = "2.49.0"
-jactionlint = "v2.7.0"
+jactionlint = "v2.7.1"
 swiftlint = { version = "0.65.1", os = ["macos"] }
 swift = { version = "6.4.3", os = ["macos"] }
 uv = "latest"
 prek = "latest"
 jq = "latest"
 ripgrep = "16.0.0"
-"aqua:taiki-e/cargo-llvm-cov" = "0.9.2"
+"aqua:taiki-e/cargo-llvm-cov" = "0.9.4"
 "aqua:EmbarkStudios/cargo-deny" = "latest"
 "github:nextest-rs/nextest" = { version = "latest", version_prefix = "cargo-nextest-" }
 
