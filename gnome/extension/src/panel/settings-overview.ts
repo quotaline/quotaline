@@ -16,8 +16,7 @@ export interface SettingsContext {
 
 // Preview items are either status cells or mini-bar groups; each lacks the other's identifying fields.
 type PreviewCell =
-    | (StatusCell & {bars?: undefined})
-    | (MiniBarGroup & {id?: undefined; label?: undefined; text?: undefined});
+    (StatusCell & {bars?: undefined}) | (MiniBarGroup & {id?: undefined; label?: undefined; text?: undefined});
 
 export const settingsOverviewMethods = {
     _renderSettingsOverview(

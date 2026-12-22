@@ -349,12 +349,7 @@ export interface LocalUsage {
 }
 
 export type LocalMetricKind =
-    | 'window_tokens'
-    | 'window_cost'
-    | 'cost_per_hour'
-    | 'today_tokens'
-    | 'today_messages'
-    | 'today_cost';
+    'window_tokens' | 'window_cost' | 'cost_per_hour' | 'today_tokens' | 'today_messages' | 'today_cost';
 
 export type LocalMetric =
     | {kind: 'window_cost' | 'cost_per_hour' | 'today_cost'; money_fraction_digits: number}
@@ -513,8 +508,7 @@ export interface History {
 }
 
 export type HistoryViewResponse =
-    | {view: HistoryView; history: History; error: null}
-    | {view: HistoryView; history: null; error: string};
+    {view: HistoryView; history: History; error: null} | {view: HistoryView; history: null; error: string};
 
 export type VisibilityKind = 'toggle' | 'isolate' | 'isolate_undo';
 
