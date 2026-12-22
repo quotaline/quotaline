@@ -7,3 +7,4 @@ numer = "numer" # Mach timebase field.
 _PAETH = "_PAETH" # PNG filter named after Alan Paeth.
 CPY001 = "CPY001" # Ruff rule identifier.
 OND = "OND" # On-demand quota label.
+arbitre = "arbitre" # Workflow linter.
