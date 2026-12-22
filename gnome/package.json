@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@eslint/js": "10.0.1",
     "@girs/clutter-18": "5.6.0",
     "@girs/gio-2.0": "5.6.0",
@@ -14,14 +14,14 @@
     "@girs/st-18": "5.6.0",
     "@types/istanbul-lib-coverage": "2.0.6",
     "@types/istanbul-lib-instrument": "1.7.8",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "globals": "17.15.0",
     "istanbul-lib-coverage": "3.2.2",
     "istanbul-lib-instrument": "6.0.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   },
   "scripts": {
     "format": "cd .. && gnome/node_modules/.bin/biome format --write .",
