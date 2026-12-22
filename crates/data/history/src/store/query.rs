@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use jiff::tz::TimeZone;
 use quotaline_analytics::{bucket_key, offset_at, utc_day::midnight};
-use rusqlite::{Connection, Row, named_params};
+use rusqlite::{Connection, Row, vtab::array::Array};
 
 use super::{AnalyticsPoint, Result, Sample, SampleQuery, Stats, Store, WindowSummary, array};
 
@@ -51,11 +51,11 @@ fn segments(start: f64, end: f64, zone: Option<&TimeZone>, fallback: i32) -> Vec
 }
 
 // An `OR` that skips the key filter would stop SQLite from using the (key, ts) primary key.
-fn key_filter(keys: Option<&[String]>) -> &'static str {
-    if keys.is_some() {
-        "key IN rarray(:keys)"
-    } else {
-        ":keys IS NULL"
+fn key_filter(keys: Option<&[String]>) -> (&'static str, Array) {
+    match keys {
+        Some(keys) => ("key IN rarray(?)", array(keys)),
+        // SQLite treats the bound array pointer as SQL NULL outside rarray.
+        None => ("? IS NULL", Array::default()),
     }
 }
 
@@ -71,13 +71,13 @@ pub(super) fn visit_samples(
     includes_end: bool,
     mut visit: impl FnMut(&Row<'_>) -> Result<()>,
 ) -> Result<()> {
+    let (filter, keys) = key_filter(keys);
     let sql = format!(
-        "SELECT ts,key,used,resets_at,label FROM samples WHERE ts>=:start AND ts{}:end AND {} ORDER BY ts ASC",
+        "SELECT ts,key,used,resets_at,label FROM samples WHERE ts>=? AND ts{}? AND {filter} ORDER BY ts ASC",
         end_bound(includes_end),
-        key_filter(keys)
     );
     let mut statement = db.prepare(&sql)?;
-    let mut rows = statement.query(named_params! {":start": start, ":end": end, ":keys": keys.map(array)})?;
+    let mut rows = statement.query((start, end, keys))?;
     while let Some(row) = rows.next()? {
         visit(row)?;
     }
@@ -116,23 +116,23 @@ impl Store {
         let zone = TimeZone::get(time_zone).ok();
         let end_limit = last.min(end) + 1.0;
         let mut latest = HashMap::<(String, (i64, i32)), Sample>::new();
+        let (filter, keys) = key_filter(keys);
         for (segment_start, segment_end, offset) in
             segments(first.max(start), end_limit, zone.as_ref(), fallback_offset)
         {
             let sql = format!(
                 "SELECT ts,key,used,resets_at FROM (SELECT ts,key,used,resets_at,ROW_NUMBER() OVER \
-                 (PARTITION BY key,CAST((ts + :offset) / :rollup AS INTEGER) ORDER BY ts DESC) AS rank \
-                 FROM samples WHERE ts>=:start AND ts{}:end AND {}) WHERE rank=1 ORDER BY ts ASC",
+                 (PARTITION BY key,CAST((ts + ?) / ? AS INTEGER) ORDER BY ts DESC) AS rank \
+                 FROM samples WHERE ts>=? AND ts{}? AND {filter}) WHERE rank=1 ORDER BY ts ASC",
                 end_bound(segment_end >= end_limit && includes_end),
-                key_filter(keys)
             );
-            let parameters = named_params! {
-                ":offset": f64::from(offset),
-                ":rollup": rollup,
-                ":start": segment_start,
-                ":end": segment_end.min(end),
-                ":keys": keys.map(array),
-            };
+            let parameters = (
+                f64::from(offset),
+                rollup,
+                segment_start,
+                segment_end.min(end),
+                keys.clone(),
+            );
             for row in state.db.prepare(&sql)?.query_map(parameters, sample)? {
                 let row = row?;
                 latest.insert(
@@ -153,19 +153,19 @@ impl Store {
         if keys.is_some_and(<[String]>::is_empty) {
             return Ok(Vec::new());
         }
+        let (filter, keys) = key_filter(keys);
         let sql = format!(
             "WITH chronological AS (
                SELECT ts,key,used,resets_at,
                  LAG(ts) OVER (PARTITION BY key ORDER BY ts) AS previous_ts,
                  LAG(used) OVER (PARTITION BY key ORDER BY ts) AS previous_used,
                  LAG(resets_at) OVER (PARTITION BY key ORDER BY ts) AS previous_resets_at
-               FROM samples WHERE ts>=:start AND ts<=:end AND {})
+               FROM samples WHERE ts>=? AND ts<=? AND {filter})
              SELECT key,MAX(ts) FROM chronological WHERE used>0 AND
                (previous_ts IS NULL OR resets_at IS NOT previous_resets_at OR used>previous_used)
              GROUP BY key",
-            key_filter(keys)
         );
-        let parameters = named_params! {":start": start, ":end": end, ":keys": keys.map(array)};
+        let parameters = (start, end, keys);
         self.state()
             .db
             .prepare(&sql)?
@@ -246,9 +246,9 @@ impl Store {
         if keys.is_some_and(<[String]>::is_empty) {
             return Ok(None);
         }
-        let sql = format!("SELECT MIN(ts) FROM samples WHERE {}", key_filter(keys));
-        let parameters = named_params! {":keys": keys.map(array)};
-        Ok(self.state().db.query_row(&sql, parameters, |row| row.get(0))?)
+        let (filter, keys) = key_filter(keys);
+        let sql = format!("SELECT MIN(ts) FROM samples WHERE {filter}");
+        Ok(self.state().db.query_row(&sql, (keys,), |row| row.get(0))?)
     }
 
     pub fn earliest_analytics(&self, metric: &str, providers: &[String]) -> Result<Option<f64>> {
