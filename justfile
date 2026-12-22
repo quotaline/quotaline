@@ -128,7 +128,7 @@ clippy:
     TMPDIR={{ tmp }} cargo clippy --locked {{ rust_packages }} --all-targets -- -D warnings
 
 lint-workflow:
-    jactionlint .github/workflows/*.yml
+    arbitre .github/workflows/*.yml
 
 # Run the source checks
 lint: format-check check clippy lint-workflow lint-extension
