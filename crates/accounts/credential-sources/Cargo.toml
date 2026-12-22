@@ -7,7 +7,7 @@ license = "MIT"
 [dependencies]
 memchr = "2.8.3"
 parking_lot = "0.13.0"
-rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 serde_json = "1"
 thiserror = "2"
 toml = "1.2.1"
