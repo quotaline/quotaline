@@ -37,7 +37,7 @@ jobs:
       - name: 🦀 Install Rust toolchain
         run: rustup toolchain install --no-self-update
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.1
         with:
           version: 2026.10.24
           working_directory: macos
@@ -66,7 +66,7 @@ jobs:
         env:
           CARGO_BUILD_WARNINGS: deny
       - name: 🛡️ Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: swift
           build-mode: manual
@@ -82,6 +82,6 @@ jobs:
         working-directory: macos
         run: swift build --jobs 2
       - name: 🛡️ Analyze
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.7
         with:
           category: "/language:swift"
