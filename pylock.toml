@@ -464,14 +464,14 @@ size = 329650
 sha256 = "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c"
 
 [tool.nab]
-nab-version = "0.0.32"
-created-at = 2026-12-16T03:29:14.525249+00:00
+nab-version = "0.0.34"
+created-at = 2026-12-22T15:35:02.732549+00:00
 command-line = [
     "nab",
     "lock",
+    "--no-cache",
     "--all-groups",
     "--all-extras",
-    "--no-cache",
     "--upgrade",
 ]
 input-path = "pyproject.toml"
@@ -483,6 +483,6 @@ platforms = [
 
 [tool.nab.validation]
 version = 1
-all-inputs-sha256 = "5c91d15691e251c130ad7f71c6838cdd630d6e514c2f7a65c5284a4aaf22944e"
-selection-inputs-sha256 = "ae02376e83ee803f64d0e1128286c9b987b9918b6e88e1decfa05ce5479e8546"
+all-inputs-sha256 = "8ea6c0cea8c89aeec07aa05c7d7354c422c1f692a0191fe1bcfa0b8c17ce06de"
+selection-inputs-sha256 = "c9b6f6bc2b6edf7a9c8514433084f267ea0132aa1d25f6ad8084d318ce4e64ca"
 contents-sha256 = "51611a6f8a5f4c16a17b5fd964e39cd39b797204ed76afbc1d018d3d8d4c34c2"
