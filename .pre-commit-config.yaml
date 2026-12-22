@@ -42,7 +42,7 @@ repos:
       - id: mdformat
         additional_dependencies:
           - mdformat-gfm==1.0.0
-          - mdformat-hugo==0.3.6
+          - mdformat-hugo==0.3.7
           - mdformat-ruff==0.1.3
         args: [--wrap, "120"]
         files: ^(README\.md|CONTRIBUTING\.md|macos/README\.md|website/content/.*\.md|changelog\.d/.*\.md)$
@@ -65,7 +65,7 @@ repos:
       - id: shfmt
         args: ["--indent", "2", "--case-indent", "--space-redirects", "--write"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4 # frozen: v0.17.7
     hooks:
       - id: ruff-format
       - id: ruff-check
