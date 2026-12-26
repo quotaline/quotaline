@@ -1,11 +1,11 @@
 [tools]
-node = "26.15.0"
+node = "26.15.1"
 just = "1.59.0"
-hugo = "0.172.0"
-xcodegen = "2.49.0"
-jactionlint = "v2.7.1"
+hugo = "0.172.4"
+xcodegen = "2.49.1"
+jactionlint = "v3.1.0"
 swiftlint = { version = "0.65.1", os = ["macos"] }
-swift = { version = "6.4.3", os = ["macos"] }
+swift = { version = "6.4.4", os = ["macos"] }
 uv = "latest"
 prek = "latest"
 jq = "latest"
