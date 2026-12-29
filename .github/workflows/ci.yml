@@ -136,11 +136,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -168,11 +168,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -202,7 +202,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -234,11 +234,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -256,11 +256,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -296,11 +296,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -367,11 +367,11 @@ jobs:
         run: gnome-shell --version | grep '^GNOME Shell 50[.]'
         shell: bash
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -418,7 +418,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -453,7 +453,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -484,11 +484,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked
@@ -523,7 +523,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
@@ -543,13 +543,13 @@ jobs:
           key: macos-bindings-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.xcode.outputs.cache }}-${{ hashFiles('crates/**', 'macos/adapter/**', 'macos/platform/**', 'macos/uniffi.toml', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'mise.toml', 'mise.lock', 'justfile') }}
       - name: 🧰 Install mise tools
         if: steps.bindings.outputs.cache-hit != 'true'
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
           install_args: --locked just swift
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🦀 Install macOS Rust toolchain
@@ -596,7 +596,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
@@ -626,7 +626,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
@@ -723,7 +723,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
@@ -812,7 +812,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           working_directory: macos
