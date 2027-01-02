@@ -10,7 +10,7 @@ maximum="${2:-15.0}"
 
 checked=0
 while IFS= read -r -d '' candidate; do
-  file "$candidate" | grep -q 'Mach-O' || continue
+  grep -q 'Mach-O' <<< "$(file "$candidate")" || continue
   checked=$((checked + 1))
   min_versions="$(xcrun vtool -show-build "$candidate" | awk '$1 == "minos" { print $2 }')"
   [[ -n "$min_versions" ]] || {
