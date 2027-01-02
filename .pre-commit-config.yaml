@@ -1,6 +1,6 @@
 ci:
   autoupdate_schedule: quarterly
-  skip: [cargo-fmt, cargo-clippy, biome, eslint, tsc, jactionlint, swiftlint, swift-format]
+  skip: [cargo-fmt, cargo-clippy, biome, eslint, tsc, arbitre, swiftlint, swift-format]
 exclude: ^(website/public|website/resources|dist|macos/src/QuotalineRust)/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -101,9 +101,9 @@ repos:
         language: system
         files: ^gnome/(extension/.*\.ts|tsconfig(\.node)?\.json|package(-lock)?\.json)$
         pass_filenames: false
-      - id: jactionlint
-        name: jactionlint
-        entry: jactionlint
+      - id: arbitre
+        name: arbitre
+        entry: arbitre
         language: system
         files: ^\.github/workflows/.*\.ya?ml$
       - id: swiftlint
