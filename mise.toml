@@ -3,7 +3,7 @@ node = "26.15.1"
 just = "1.60.0"
 hugo = "0.173.1"
 xcodegen = "2.49.1"
-jactionlint = "v3.1.0"
+jactionlint = "v2.7.1"
 swiftlint = { version = "0.65.1", os = ["macos"] }
 swift = { version = "6.4.4", os = ["macos"] }
 uv = "latest"
