@@ -4,7 +4,7 @@ use std::collections::HashMap;
 
 use jiff::tz::TimeZone;
 use quotaline_analytics::{bucket_key, offset_at, utc_day::midnight};
-use rusqlite::{Connection, Row, named_params};
+use rusqlite::{Connection, Row, Statement, named_params, types::Null};
 
 use super::{AnalyticsPoint, Result, Sample, SampleQuery, Stats, Store, WindowSummary, array};
 
@@ -59,6 +59,14 @@ fn key_filter(keys: Option<&[String]>) -> &'static str {
     }
 }
 
+// rusqlite binds an `rarray` pointer only by value; `named_params!` and `Option` pass it by reference.
+fn bind_keys(statement: &mut Statement<'_>, keys: Option<&[String]>) -> rusqlite::Result<()> {
+    match keys {
+        Some(keys) => statement.raw_bind_parameter(c":keys", array(keys)),
+        None => statement.raw_bind_parameter(c":keys", Null),
+    }
+}
+
 fn end_bound(includes_end: bool) -> &'static str {
     if includes_end { "<=" } else { "<" }
 }
@@ -77,7 +85,8 @@ pub(super) fn visit_samples(
         key_filter(keys)
     );
     let mut statement = db.prepare(&sql)?;
-    let mut rows = statement.query(named_params! {":start": start, ":end": end, ":keys": keys.map(array)})?;
+    bind_keys(&mut statement, keys)?;
+    let mut rows = statement.query(named_params! {":start": start, ":end": end})?;
     while let Some(row) = rows.next()? {
         visit(row)?;
     }
@@ -131,9 +140,10 @@ impl Store {
                 ":rollup": rollup,
                 ":start": segment_start,
                 ":end": segment_end.min(end),
-                ":keys": keys.map(array),
             };
-            for row in state.db.prepare(&sql)?.query_map(parameters, sample)? {
+            let mut statement = state.db.prepare(&sql)?;
+            bind_keys(&mut statement, keys)?;
+            for row in statement.query_map(parameters, sample)? {
                 let row = row?;
                 latest.insert(
                     (
@@ -165,11 +175,13 @@ impl Store {
              GROUP BY key",
             key_filter(keys)
         );
-        let parameters = named_params! {":start": start, ":end": end, ":keys": keys.map(array)};
-        self.state()
-            .db
-            .prepare(&sql)?
-            .query_map(parameters, |row| Ok((row.get(0)?, row.get(1)?)))?
+        let state = self.state();
+        let mut statement = state.db.prepare(&sql)?;
+        bind_keys(&mut statement, keys)?;
+        statement
+            .query_map(named_params! {":start": start, ":end": end}, |row| {
+                Ok((row.get(0)?, row.get(1)?))
+            })?
             .collect::<rusqlite::Result<Vec<_>>>()
             .map_err(Into::into)
     }
@@ -247,8 +259,10 @@ impl Store {
             return Ok(None);
         }
         let sql = format!("SELECT MIN(ts) FROM samples WHERE {}", key_filter(keys));
-        let parameters = named_params! {":keys": keys.map(array)};
-        Ok(self.state().db.query_row(&sql, parameters, |row| row.get(0))?)
+        let state = self.state();
+        let mut statement = state.db.prepare(&sql)?;
+        bind_keys(&mut statement, keys)?;
+        Ok(statement.query_row(named_params! {}, |row| row.get(0))?)
     }
 
     pub fn earliest_analytics(&self, metric: &str, providers: &[String]) -> Result<Option<f64>> {
