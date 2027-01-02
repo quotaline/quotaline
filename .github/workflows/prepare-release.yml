@@ -52,12 +52,12 @@ jobs:
           python-version: "3.15"
           enable-cache: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         if: steps.existing.outputs.artifact-id == ''
         with:
           cache: false
       - name: 🧰 Install mise tools
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         if: steps.existing.outputs.artifact-id == ''
         with:
           version: 2026.10.24
@@ -138,7 +138,7 @@ jobs:
           git switch --detach "$PUBLISHED_COMMIT"
       - name: 🔑 Create release App token
         id: token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

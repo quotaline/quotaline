@@ -42,7 +42,7 @@ repos:
       - id: mdformat
         additional_dependencies:
           - mdformat-gfm==1.0.0
-          - mdformat-hugo==0.3.6
+          - mdformat-hugo==0.3.7
           - mdformat-ruff==0.1.3
         args: [--wrap, "120"]
         files: ^(README\.md|CONTRIBUTING\.md|macos/README\.md|website/content/.*\.md|changelog\.d/.*\.md)$
@@ -54,7 +54,7 @@ repos:
         exclude: ^website/data/
   # shellcheck-py rather than the upstream hook: pre-commit.ci has no Docker
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1-1
     hooks:
       - id: shellcheck
         # Scripts source each other by paths relative to macos/.
@@ -65,7 +65,7 @@ repos:
       - id: shfmt
         args: ["--indent", "2", "--case-indent", "--space-redirects", "--write"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
     hooks:
       - id: ruff-format
       - id: ruff-check

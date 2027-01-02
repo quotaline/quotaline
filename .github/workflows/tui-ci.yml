@@ -25,12 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - name: 🦀 Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache: false
       - name: 🧰 Install mise tools
         if: runner.os != 'Windows'
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.10.24
           install_args: --locked just jq aqua:taiki-e/cargo-llvm-cov github:nextest-rs/nextest
