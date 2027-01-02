@@ -32,7 +32,7 @@ ln -s /Applications "$staging/Applications"
 hdiutil create -volname "Quotaline $version" -srcfolder "$staging" -ov -format ULMO -fs HFS+ \
   "$out/$archive_basename.dmg" > /dev/null
 
-if codesign -dv "$app" 2>&1 | grep -q "Developer ID Application"; then
+if grep -q "Developer ID Application" <<< "$(codesign -dv "$app" 2>&1)"; then
   codesign --force --sign "Developer ID Application" --timestamp "$out/$archive_basename.dmg"
 fi
 
